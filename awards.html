@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheatreShow.com | The Stage Awaits</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="icon" href="images/gold-theater-mask.png">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Lato', sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+        background: linear-gradient(to top, maroon, black);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: 'Playfair Display', serif;
+        margin-bottom: 1rem;
+    }
+
+    /* =========================================
+           3. HEADER & NAVIGATION
+           ========================================= */
+    header {
+        background-color: #222;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 50px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        z-index: 1000;
+    }
+
+    /* logo section */
+    .logo {
+        display: flex;
+        align-items: center;
+    }
+
+    .logo img {
+        width: 50px;
+        height: 50px;
+        margin-right: 5px;
+    }
+
+    .logo h2 {
+        margin: 0;
+        line-height: 1;
+        font-size: 30px;
+        color: goldenrod;
+    }
+
+    .navbar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+    }
+
+    .nav-item a {
+        text-decoration: none;
+        color: #e6d28a;
+        transition: 0.3s;
+        position: relative;
+        left: 30px;
+    }
+
+    .nav-item a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 0;
+        height: 2px;
+        background: goldenrod;
+        transition: width 0.3s ease;
+    }
+
+    .nav-item a:hover::after {
+        width: 100%;
+    }
+
+    /* Hover glow */
+    .nav-links a:hover {
+        color: whitesmoke;
+        text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+    }
+
+    .nav-item {
+        font-size: 0.95rem;
+        font-weight: 400;
+        cursor: pointer;
+        color: #ccc;
+    }
+
+    #menu-toggle {
+        display: none;
+    }
+
+    .menu-icon {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+    }
+
+    .menu-icon span {
+        width: 25px;
+        height: 3px;
+        background: goldenrod;
+        margin: 4px 0;
+        transition: 0.3s;
+    }
+
+    /* Section */
+    .awards-section {
+        max-width: 900px;
+        margin: 80px auto;
+        padding: 20px;
+    }
+
+    .section-title {
+        font-size: 2.6rem;
+        color: gold;
+        text-align: center;
+        margin-bottom: 40px;
+        letter-spacing: 1px;
+        font-size: xx-large;
+
+        /* Gold glow effect */
+        text-shadow:
+            0 2px 6px rgba(0, 0, 0, 0.8),
+            0 0 20px rgba(212, 175, 55, 0.7),
+            0 0 40px rgba(212, 175, 55, 0.4);
+    }
+
+    .section-subtitle {
+        font-size: 1.1rem;
+        color: #ffffff;
+        /* white text for visibility */
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 40px auto;
+        line-height: 1.6;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+        /* optional subtle shadow for readability */
+    }
+
+    /* Layout */
+    .awards-container {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    /* Award Card */
+    .award-item {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        background-color: #262626;
+        padding: 18px;
+        border-left: 5px solid #f5c542;
+        border-radius: 8px;
+
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+    }
+
+    .award-item:hover {
+        background-color: #2f2f2f;
+    }
+
+    /* Image */
+    .award-img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 2px solid #f5c542;
+    }
+
+    /* Text */
+    .award-name {
+        color: #f5c542;
+        font-size: 18px;
+        margin: 0 0 6px;
+    }
+
+    .award-year {
+        font-size: 14px;
+        color: #bbbbbb;
+        margin: 0 0 4px;
+    }
+
+    .award-recipient {
+        font-size: 15px;
+        color: #e0e0e0;
+        margin: 0;
+    }
+
+    /* Animation state */
+    .award-item.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Footer */
+    footer {
+        background: #222;
+        padding: 50px 0 20px;
+        border-top: 1px solid #333;
+        margin-top: auto;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+
+    .footer-col h4 {
+        color: #fff;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: larger;
+    }
+
+    .footer-col p {
+        color: #eee;
+        line-height: 1.5;
+        font-size: 0.9rem;
+    }
+
+    /* Quick links list */
+    .footer-col ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-col ul li a {
+        margin-bottom: 10px;
+        color: #aaa;
+        cursor: pointer;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+        color: goldenrod;
+    }
+
+    /* Text at the bottom (2026 TheatreShow...) */
+    .text-center {
+        text-align: center;
+        font-size: 1rem;
+        color: #555;
+        padding-top: 20px;
+        margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+        .menu-icon {
+            display: flex;
+            z-index: 1001;
+        }
+
+        /* Navbar container for toggle menu */
+        .navbar {
+            position: fixed;
+            top: 70px;
+            right: 0;
+            width: 75%;
+            /* flexible width for tablets and phones */
+            max-width: 360px;
+            /* limits on large foldables */
+            height: calc(100vh - 70px);
+            background: #222;
+            box-shadow: -4px 0 10px rgba(0, 0, 0, 0.6);
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding: 20px;
+            transform: translateX(100%);
+            /* hidden by default */
+            transition: transform 0.3s ease;
+        }
+
+        /* Nav links vertical layout */
+        .nav-links {
+            flex-direction: column;
+            width: 100%;
+            display: flex;
+            gap: 20px;
+            padding-top: 20px;
+        }
+
+        /* Bigger links for touch */
+        .nav-item a {
+            font-size: 1.2rem;
+            padding: 10px 0;
+            width: 100%;
+        }
+
+        /* THIS is the correct toggle */
+        #menu-toggle:checked~.navbar {
+            transform: translateX(0);
+        }
+
+        /* Optional: reduce header padding for smaller screens */
+        header {
+            padding: 10px 20px;
+        }
+
+        .award-item {
+            flex-direction: column;
+            /* Stacking images and text vertically on smaller screens */
+            align-items: center;
+            /* Center-align the items */
+            gap: 20px;
+            /* Increased the gap between the image and text */
+            text-align: center;
+        }
+
+        /* Adjustments for larger images remain the same */
+        .award-img {
+            width: 120px;
+            /* Keeping the image size at 120px */
+            height: 120px;
+            /* Keeping the image size at 120px */
+        }
+
+        .award-name {
+            font-size: 18px;
+            /* Slightly increased font size for award name */
+        }
+
+        .award-year {
+            font-size: 14px;
+            /* Keep the font size of the year as it is */
+        }
+
+        .award-recipient {
+            font-size: 15px;
+            /* Keep the font size of the recipient as it is */
+        }
+    }
+</style>
+
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">
+            <img src="images/gold-theater-mask.png" alt="logo">
+            <h2><strong>TheatreShow</strong></h2>
+        </div>
+        <input type="checkbox" id="menu-toggle">
+
+        <label for="menu-toggle" class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+ <nav class="navbar">
+      <ul class="nav-links" id="nav-links">
+        <li class="nav-item"><a href="index.html" >Home</a></li>
+        <li class="nav-item"><a href="shows.html" >Shows</a></li>
+        <li class="nav-item"><a href="auditoriums.html" >Auditoriums</a></li>
+        <li class="nav-item"><a href="events.html" >Events</a></li>
+        <li class="nav-item"><a href="artists.html" >Artists</a></li>
+        <li class="nav-item"><a href="awards.html" >Awards</a></li>
+        <li class="nav-item"><a href="reviews.html" >Reviews</a></li>
+        <li class="nav-item"><a href="magazines.html" >Magazines</a></li>
+        <li class="nav-item"><a href="feedback.html" >Feedback</a></li>
+      </ul>
+    </nav>
+    </header>
+
+    <section class="awards-section">
+        <h2 class="section-title reveal mt-4">Awards & Recognitions</h2>
+        <p class="section-subtitle reveal">
+            Celebrating the brilliance, passion, and artistry of theatre—honoring shows and performers who have left the
+            stage spellbound.
+        </p>
+
+        <div class="awards-container">
+
+            <!-- SHOW AWARDS -->
+            <div class="award-item">
+                <img src="images/toba-tek-singh.jpg" alt="Show Award" class="award-img" loading="lazy">
+                <div class="award-content">
+                    <h3 class="award-name">Best Theatre Production</h3>
+                    <p class="award-year">2023</p>
+                    <p class="award-recipient">Toba Tek Singh</p>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <img src="images/dara.jpg" alt="Show Award" class="award-img" loading="lazy">
+                <div class="award-content">
+                    <h3 class="award-name">Outstanding Stage Play</h3>
+                    <p class="award-year">2022</p>
+                    <p class="award-recipient">Dara</p>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <img src="images/bhullah-feature-image.jpg" alt="Show Award" class="award-img" loading="lazy">
+                <div class="award-content">
+                    <h3 class="award-name">Critics’ Choice – Show</h3>
+                    <p class="award-year">2021</p>
+                    <p class="award-recipient">Bullah</p>
+                </div>
+            </div>
+
+            <!-- CHARACTER / CELEBRITY AWARDS -->
+            <div class="award-item">
+                <img src="images/nauman.jpg" alt="Artist Award" class="award-img" loading="lazy">
+                <div class="award-content">
+                    <h3 class="award-name">Best Lead Performance</h3>
+                    <p class="award-year">2023</p>
+                    <p class="award-recipient">Nauman Ijaz From Sawa 14 August</p>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <img src="images/sanam.jpg" alt="Artist Award" class="award-img" loading="lazy">
+                <div class="award-content">
+                    <h3 class="award-name">Best Supporting Role</h3>
+                    <p class="award-year">2022</p>
+                    <p class="award-recipient">Sanam Saeed From Dara</p>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <img src="images/madeeha.jpg" alt="Artist Award" class="award-img" loading="lazy">
+                <div class="award-content">
+                    <h3 class="award-name">Lifetime Achievement</h3>
+                    <p class="award-year">2020</p>
+                    <p class="award-recipient">Madeeha Gauhar</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>TheatreShow.com</h4>
+                    <p style="color: #aaa;">Celebrating the art of performance across languages and cultures.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shows.html">Shows</a></li>
+                        <li><a href="auditoriums.html">Auditoriums</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Our Mission</h4>
+                    <p style="color:#aaa;">
+                        Bringing live theatre experiences to audiences worldwide through innovation and passion.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center" style="border-top: 1px solid #222; padding-top: 20px; color: #555; font-size: 0.8rem;">
+            &copy; 2026 TheatreShow.com. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let awardCards = document.querySelectorAll(".award-item");
+
+        awardCards.forEach(card => {
+            card.classList.add("show");
+        });
+    </script>
+</body>
+
+</html>
